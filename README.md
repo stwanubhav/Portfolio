@@ -1,4 +1,4 @@
-# Anubhav Patel — Personal Portfolio Website
+# Personal Portfolio Website
 
 A fast, eye-catching, and modern developer portfolio engineered for **Anubhav Patel** (Computer Science Student & Aspiring AI Engineer). 
 
