@@ -145,11 +145,19 @@ export const ProjectsPage: React.FC = () => {
           style={{ animationDelay: '140ms' }}
         >
           <div className="p-4 sm:p-6 border-b sm:border-b-0 border-r border-white/10">
-            <b className="cx-dot-type text-3xl sm:text-5xl block text-white mb-1">14</b>
+            <b className="cx-dot-type text-3xl sm:text-5xl block text-white mb-1">
+              {String(PORTFOLIO_DATA.projects.length).padStart(2, '0')}
+            </b>
             <span className="text-[11px] text-slate-400 tracking-widest uppercase">TOTAL REPOSITORIES</span>
           </div>
           <div className="p-4 sm:p-6 border-b sm:border-b-0 sm:border-r border-white/10">
-            <b className="cx-dot-type text-3xl sm:text-5xl block text-purple-400 mb-1">06</b>
+            <b className="cx-dot-type text-3xl sm:text-5xl block text-purple-400 mb-1">
+              {String(
+                PORTFOLIO_DATA.projects.filter(
+                  (p) => p.category === 'ai' || p.tags.some((t) => /ai|bot|automation/i.test(t))
+                ).length
+              ).padStart(2, '0')}
+            </b>
             <span className="text-[11px] text-slate-400 tracking-widest uppercase">AI & AUTOMATIONS</span>
           </div>
           <div className="p-4 sm:p-6 border-r border-white/10">
@@ -157,7 +165,9 @@ export const ProjectsPage: React.FC = () => {
             <span className="text-[11px] text-slate-400 tracking-widest uppercase">ACTIVE STACKS</span>
           </div>
           <div className="p-4 sm:p-6">
-            <b className="cx-dot-type text-3xl sm:text-5xl block text-emerald-400 mb-1">02</b>
+            <b className="cx-dot-type text-3xl sm:text-5xl block text-emerald-400 mb-1">
+              {String(PORTFOLIO_DATA.projects.filter((p) => p.category === 'client').length).padStart(2, '0')}
+            </b>
             <span className="text-[11px] text-slate-400 tracking-widest uppercase">CLIENT PLATFORMS</span>
           </div>
         </div>

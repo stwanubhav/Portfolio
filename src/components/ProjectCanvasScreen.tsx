@@ -482,6 +482,206 @@ export const ProjectCanvasScreen: React.FC<ProjectCanvasScreenProps> = ({
           break;
         }
 
+        case 'genuine-checker':
+        case 'genuine_checker': {
+          const bg = g.createLinearGradient(0, 0, 0, SH);
+          bg.addColorStop(0, '#070b18');
+          bg.addColorStop(1, '#111b36');
+          g.fillStyle = bg;
+          g.fillRect(0, 0, SW, SH);
+          chrome(g, 'GENUINE CHECKER // HYBRID AI MODERATION');
+
+          g.fillStyle = '#fff';
+          g.font = `800 62px ${SANS}`;
+          g.fillText('GENUINE CHECKER', 48, 130);
+
+          g.font = `600 17px ${MONO}`;
+          g.fillStyle = '#38bdf8';
+          g.fillText('RULES + CPU TF-IDF ML + AI FALLBACK MODERATION ENGINE', 50, 166);
+
+          const stages = [
+            ['1. RULES', 'Filter links, symbols, profanity & leetspeak (@ $ 0 1)'],
+            ['2. CPU ML', 'TF-IDF (char_wb 1-2) + LogisticRegression classifier'],
+            ['3. AI FALLBACK', 'Uncertain window (0.3 < p < 0.7) routed to LLM'],
+            ['4. RESULT', 'Preserves genuine Hinglish student queries (label: 1)'],
+          ];
+          stages.forEach(([badge, desc], i) => {
+            const y = 216 + i * 92;
+            const active = Math.floor(t * 1.1) % stages.length === i;
+            rr(g, 48, y, SW - 96, 72, 12);
+            g.fillStyle = active ? 'rgba(56, 189, 248, 0.14)' : '#0a1020';
+            g.fill();
+            g.strokeStyle = active ? '#38bdf8' : 'rgba(255, 255, 255, 0.08)';
+            g.stroke();
+
+            g.fillStyle = active ? '#38bdf8' : '#a855f7';
+            g.font = `700 14px ${MONO}`;
+            g.fillText(badge, 72, y + 42);
+
+            g.fillStyle = '#f1f5f9';
+            g.font = `500 15px ${SANS}`;
+            g.fillText(desc, 250, y + 42);
+          });
+          break;
+        }
+
+        case 'pyrunner': {
+          const bg = g.createLinearGradient(0, 0, 0, SH);
+          bg.addColorStop(0, '#090612');
+          bg.addColorStop(1, '#1a1030');
+          g.fillStyle = bg;
+          g.fillRect(0, 0, SW, SH);
+          chrome(g, 'PYRUNNER // ANDROID PYTHON 3.13 RUNTIME');
+
+          g.fillStyle = '#fff';
+          g.font = `800 68px ${SANS}`;
+          g.fillText('PyRunner', 48, 130);
+
+          g.font = `600 17px ${MONO}`;
+          g.fillStyle = '#a97bff';
+          g.fillText('KOTLIN · JETPACK COMPOSE · CHAQUOPY PYTHON 3.13 ON ANDROID', 50, 166);
+
+          rr(g, 48, 206, SW - 96, 380, 14);
+          g.fillStyle = '#0d0919';
+          g.fill();
+          g.strokeStyle = 'rgba(169, 123, 255, 0.35)';
+          g.stroke();
+
+          const pyLines = [
+            ['PROC >', 'PyRunnerService (:runner) Foreground Service ACTIVE'],
+            ['ENV  >', '/PyRunner/venvs/fastapi-app -> Python 3.13 isolated deps'],
+            ['RUN  >', 'uvicorn main:app --host 127.0.0.1 --port 8000'],
+            ['IPC  >', 'Messenger streaming live stdout/stderr to Compose UI'],
+            ['INFO >', 'Application startup complete · Ready on device localhost'],
+          ];
+          pyLines.forEach(([prefix, text], i) => {
+            const y = 264 + i * 56;
+            g.fillStyle = i === 4 ? '#34d399' : '#a97bff';
+            g.font = `700 15px ${MONO}`;
+            g.fillText(prefix, 76, y);
+
+            g.fillStyle = '#e2e8f0';
+            g.font = `500 15px ${MONO}`;
+            g.fillText(text, 166, y);
+          });
+          break;
+        }
+
+        case 'stw-cut':
+        case 'stw_cut': {
+          const bg = g.createLinearGradient(0, 0, 0, SH);
+          bg.addColorStop(0, '#090d14');
+          bg.addColorStop(1, '#141e2e');
+          g.fillStyle = bg;
+          g.fillRect(0, 0, SW, SH);
+          chrome(g, 'STW CUT // AI VERTICAL VIDEO CLIPPER');
+
+          g.fillStyle = '#fff';
+          g.font = `800 70px ${SANS}`;
+          g.fillText('STW CUT', 48, 130);
+
+          g.font = `600 17px ${MONO}`;
+          g.fillStyle = '#34d399';
+          g.fillText('YOUTUBE / TWITCH / KICK -> 9:16 CAPTIONED SHORTS PIPELINE', 50, 166);
+
+          // Left panel: Timeline analysis
+          rr(g, 48, 206, 590, 380, 14);
+          g.fillStyle = '#0b1220';
+          g.fill();
+          g.strokeStyle = 'rgba(52, 211, 153, 0.3)';
+          g.stroke();
+
+          g.fillStyle = '#34d399';
+          g.font = `700 13px ${MONO}`;
+          g.fillText('HIGHLIGHT DETECTION & WORD CAPTIONS', 72, 242);
+
+          const clipRows = [
+            '01:14 -> Peak audio + transcript hook detected',
+            '01:48 -> Auto-crop 9:16 subject tracking active',
+            '02:02 -> FFmpeg burn-in kinetic captions complete',
+            'QUEUE -> Scheduled for YouTube Shorts & Reels',
+          ];
+          clipRows.forEach((line, i) => {
+            g.fillStyle = '#e2e8f0';
+            g.font = `500 15px ${SANS}`;
+            g.fillText(line, 72, 294 + i * 54);
+          });
+
+          // Right panel: 9:16 preview frame
+          rr(g, 676, 206, 240, 380, 18);
+          g.fillStyle = '#050810';
+          g.fill();
+          g.strokeStyle = '#34d399';
+          g.lineWidth = 2;
+          g.stroke();
+          g.lineWidth = 1;
+
+          g.textAlign = 'center';
+          g.fillStyle = '#38bdf8';
+          g.font = `700 14px ${MONO}`;
+          g.fillText('9:16 VERTICAL', 796, 254);
+          g.fillStyle = '#ffffff';
+          g.font = `800 22px ${SANS}`;
+          g.fillText('CAPTIONS', 796, 420);
+          g.fillStyle = '#34d399';
+          g.font = `700 16px ${MONO}`;
+          g.fillText('READY TO POST', 796, 456);
+          g.textAlign = 'left';
+          break;
+        }
+
+        case 'linkconnect': {
+          const bg = g.createLinearGradient(0, 0, 0, SH);
+          bg.addColorStop(0, '#050a14');
+          bg.addColorStop(1, '#0e1b34');
+          g.fillStyle = bg;
+          g.fillRect(0, 0, SW, SH);
+          chrome(g, 'LINKCONNECT // 3D CURATED WEB DIRECTORY');
+
+          g.fillStyle = '#fff';
+          g.font = `800 68px ${SANS}`;
+          g.fillText('LINKCONNECT', 48, 130);
+
+          g.font = `600 17px ${MONO}`;
+          g.fillStyle = '#38bdf8';
+          g.fillText('REACT · THREE.JS · WEBGL CRT SLIDING SHOWCASE', 50, 166);
+
+          const cards = [
+            { title: 'UNITE CBT', host: 'unite-cbt.kdns.fr', color: '#38bdf8' },
+            { title: 'LOTUS STUDY', host: 'lotusstudy.in', color: '#a855f7' },
+            { title: 'FREELEARNX', host: 'learnfreex.ct.ws', color: '#34d399' },
+          ];
+          cards.forEach((c, i) => {
+            const cx = 48 + i * 316;
+            const lift = Math.sin(t * 2 + i) * 6;
+            rr(g, cx, 220 + lift, 292, 330, 14);
+            g.fillStyle = '#081224';
+            g.fill();
+            g.strokeStyle = c.color;
+            g.stroke();
+
+            g.fillStyle = c.color;
+            g.font = `700 12px ${MONO}`;
+            g.fillText('WEBGL CRT CARD', cx + 22, 260 + lift);
+
+            g.fillStyle = '#fff';
+            g.font = `800 26px ${SANS}`;
+            g.fillText(c.title, cx + 22, 315 + lift);
+
+            g.fillStyle = '#94a3b8';
+            g.font = `500 14px ${MONO}`;
+            g.fillText(c.host, cx + 22, 355 + lift);
+
+            rr(g, cx + 22, 470 + lift, 150, 36, 8);
+            g.fillStyle = 'rgba(56, 189, 248, 0.16)';
+            g.fill();
+            g.fillStyle = '#38bdf8';
+            g.font = `700 12px ${MONO}`;
+            g.fillText('OPEN SITE ↗', cx + 38, 493 + lift);
+          });
+          break;
+        }
+
         default: {
           // Generic high-tech terminal preview for other repositories
           g.fillStyle = '#070a12';

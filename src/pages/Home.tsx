@@ -159,7 +159,7 @@ export const Home: React.FC<HomeProps> = ({ onReboot, initialContactOpen = false
                   href="/projects"
                   className="px-5 py-2.5 rounded bg-white/10 hover:bg-white/20 text-white border border-white/10 transition-colors"
                 >
-                  &gt; ALL 14 PROJECTS
+                  &gt; ALL {projects.length} PROJECTS
                 </Link>
 
                 <a
@@ -192,7 +192,7 @@ export const Home: React.FC<HomeProps> = ({ onReboot, initialContactOpen = false
               <Profile3D name={person.name} />
 
               <div className="mt-4 text-center font-mono text-xs text-slate-400">
-                <p className="text-white font-bold tracking-wider">14 AUDITED REPOSITORIES</p>
+                <p className="text-white font-bold tracking-wider">{projects.length} AUDITED REPOSITORIES</p>
               </div>
             </div>
           </div>
@@ -255,7 +255,7 @@ export const Home: React.FC<HomeProps> = ({ onReboot, initialContactOpen = false
                   href="/projects"
                   className="text-xs text-cyan-300 hover:text-cyan-200 underline tracking-wider inline-flex items-center gap-1"
                 >
-                  &gt; VIEW COMPLETE ARCHIVE OF ALL 14 PROJECTS &rarr;
+                  &gt; VIEW COMPLETE ARCHIVE OF ALL {projects.length} PROJECTS &rarr;
                 </Link>
               </div>
             </div>
@@ -358,7 +358,7 @@ export const Home: React.FC<HomeProps> = ({ onReboot, initialContactOpen = false
                 [CHAPTER 03] &middot; REPOSITORY AUDIT
               </span>
               <p className="cx-dot-type text-7xl sm:text-9xl text-emerald-400 mb-2">
-                14
+                {projects.length}
               </p>
               <h2 className="text-base sm:text-lg text-white font-bold uppercase tracking-wider mb-2">
                 PUBLIC REPOSITORIES &amp; CLIENT BUILDS
@@ -407,7 +407,7 @@ export const Home: React.FC<HomeProps> = ({ onReboot, initialContactOpen = false
               </ul>
 
               <div className="mt-6 pt-4 border-t border-white/10 flex justify-between items-center text-[11px] text-slate-500">
-                <span>INDEXED REPOSITORIES: 14</span>
+                <span>INDEXED REPOSITORIES: {projects.length}</span>
                 <Link href="/projects" className="text-purple-400 hover:text-purple-300 underline">
                   VIEW FULL ARCHIVE TABLE &rarr;
                 </Link>
